@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easytech Solution | STK Push Gateway - LIVE</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0077ff 0%, #00c3ff 100%);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container { max-width: 600px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 30px; }
+    header h1 {
+      color: white;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    header p { color: rgba(255,255,255,0.9); font-size: 1.2em; }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-size: 1.4em;
+      border-bottom: 2px solid #f8f9fa;
+      padding-bottom: 10px;
+    }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; color: #495057; }
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    input:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+    small { display: block; margin-top: 5px; color: #6c757d; font-size: 0.85em; }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+    }
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .status-check { display: flex; gap: 10px; margin-bottom: 15px; }
+    .status-input { flex: 1; }
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: #545b62; }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #007bff;
+      background: #f8f9fa;
+      display: none;
+    }
+    .result.success { border-left-color: #28a745; background: #d4edda; color: #155724; }
+    .result.error { border-left-color: #dc3545; background: #f8d7da; color: #721c24; }
+    .result pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      margin: 0;
+    }
+    .instructions { display: flex; flex-direction: column; gap: 20px; }
+    .step { display: flex; align-items: flex-start; gap: 15px; }
+    .step-number {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .step-content h3 { color: #2c3e50; margin-bottom: 5px; font-size: 1.1em; }
+    .step-content p { color: #6c757d; font-size: 0.95em; }
+    .btn-loading { display: none; }
+    .live-badge {
+      background: #28a745;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    @media (max-width: 768px) {
+      .container { margin: 10px; }
+      header h1 { font-size: 2em; }
+      .card { padding: 20px; }
+      .status-check { flex-direction: column; }
+      .btn-secondary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💳 EASYTECH SOLUTION <span class="live-badge">LIVE</span></h1>
+      <p>Real M-Pesa payments | Business No: <strong>0792515335</strong></p>
+    </header>
+
+    <div class="main-content">
+      <div class="card">
+        <h2>Initiate STK Push</h2>
+        <form id="stkForm">
+          <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" placeholder="254712345678" required>
+            <small>Use a real M-Pesa number in format 2547XXXXXXXX</small>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount (KES):</label>
+            <input type="number" id="amount" name="amount" placeholder="1" min="1" step="0.01" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reference">Transaction Reference:</label>
+            <input type="text" id="reference" name="reference" placeholder="ORDER-001">
+            <small>Leave blank for auto-generated reference</small>
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">Customer Name (Optional):</label>
+            <input type="text" id="customerName" name="customerName" placeholder="John Doe">
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span class="btn-text">🚀 Initiate Payment (Easytech)</span>
+            <span class="btn-loading" style="display: none;">Processing...</span>
+          </button>
+        </form>
+
+        <div id="stkResult" class="result"></div>
+      </div>
+
+      <div class="card">
+        <h2>Check Transaction Status</h2>
+        <div class="status-check">
+          <input type="text" id="statusReference" placeholder="Enter transaction reference" class="status-input">
+          <button onclick="checkTransactionStatus()" class="btn-secondary">Check Status</button>
+        </div>
+        <div id="statusResult" class="result"></div>
+      </div>
+
+      <div class="card">
+        <h2>How It Works - Easytech Live Gateway</h2>
+        <div class="instructions">
+          <div class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+              <h3>Enter Real Details</h3>
+              <p>Use your actual M-Pesa number and amount (e.g. KES 1 for test)</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+              <h3>Initiate Payment</h3>
+              <p>STK Push will be sent to the provided number via M-Pesa</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <div class="step-content">
+              <h3>Enter PIN</h3>
+              <p>Approve the transaction by entering your M-Pesa PIN</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">4</span>
+            <div class="step-content">
+              <h3>Funds Transfer</h3>
+              <p>Payment goes directly to <strong>Easytech Solution (0792515335)</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      try {
+        const response = await fetch(`${API_BASE}/health`);
+        const result = await response.json();
+        console.log('🔗 Connection status:', result);
+      } catch (error) {
+        console.error('❌ Connection failed:', error);
+      }
+    });
+
+    document.getElementById('stkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = submitBtn.querySelector('.btn-text');
+      const btnLoading = submitBtn.querySelector('.btn-loading');
+
+      submitBtn.disabled = true;
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline';
+
+      const formData = new FormData(e.target);
+      const payload = {
+        phone_number: formData.get('phone'),
+        amount: formData.get('amount'),
+        external_reference: formData.get('reference') || '',
+        customer_name: formData.get('customerName') || '',
+        business_number: '0792515335',
+        business_name: 'EASYTECH SOLUTION'
+      };
+
+      try {
+        showLoading('stkResult', '🔄 Initiating STK Push to Easytech...');
+
+        const response = await fetch(`${API_BASE}/stk-push`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          showResult('stkResult', {
+            message: '✅ Payment Request Sent Successfully!',
+            reference: result.data.reference,
+            details: result.data,
+            note: 'Check your phone for M-Pesa popup'
+          }, true);
+
+          document.getElementById('statusReference').value = result.data.reference;
+          e.target.reset();
+        } else {
+          showResult('stkResult', `❌ Error: ${result.error}`, false);
+        }
+      } catch (error) {
+        showResult('stkResult', `❌ Network error: ${error.message}`, false);
+      } finally {
+        submitBtn.disabled = false;
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+      }
+    });
+
+    async function checkTransactionStatus() {
+      const reference = document.getElementById('statusReference').value.trim();
+
+      if (!reference) {
+        alert('Please enter a transaction reference');
+        return;
+      }
+
+      try {
+        showLoading('statusResult', '🔍 Checking transaction status...');
+        const response = await fetch(`${API_BASE}/transaction-status/${reference}`);
+        const result = await response.json();
+
+        if (result.success) {
+          showResult('statusResult', result.data, true);
+        } else {
+          showResult('statusResult', `❌ Error: ${result.error}`, false);
+        }
+      } catch (error) {
+        showResult('statusResult', `❌ Network error: ${error.message}`, false);
+      }
+    }
+
+    function showResult(elementId, data, isSuccess) {
+      const element = document.getElementById(elementId);
+      element.innerHTML = typeof data === 'string' ? data : `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+      element.className = `result ${isSuccess ? 'success' : 'error'}`;
+      element.style.display = 'block';
+    }
+
+    function showLoading(elementId, message) {
+      const element = document.getElementById(elementId);
+      element.innerHTML = `<div>${message}</div>`;
+      element.className = 'result';
+      element.style.display = 'block';
+    }
+
+    document.getElementById('phone').addEventListener('blur', function(e) {
+      let phone = e.target.value.trim();
+      if (phone.startsWith('0')) phone = '254' + phone.substring(1);
+      else if (phone.startsWith('+')) phone = phone.substring(1);
+      e.target.value = phone;
+    });
+
+    document.getElementById('reference').addEventListener('focus', function(e) {
+      if (!e.target.value) e.target.value = `ORDER-${Date.now()}`;
+    });
+  </script>
+</body>
+</html>
